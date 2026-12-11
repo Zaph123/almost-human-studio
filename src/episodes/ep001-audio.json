@@ -1,0 +1,100 @@
+{
+  "dialogue": [
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v01.mp3",
+      "start": 0.25,
+      "trim": 0.028560100000000005,
+      "duration": 2.2672219,
+      "gainDB": 0,
+      "text": "Hey, could you do me a small favor?",
+      "speaker": "human",
+      "file": "ep001-v01.mp3",
+      "startFrame": 6
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v02.mp3",
+      "start": 2.9583333333333335,
+      "trim": 0.0537528,
+      "duration": 0.6446601999999999,
+      "gainDB": 0,
+      "text": "Sure.",
+      "speaker": "Almost-Human",
+      "file": "ep001-v02.mp3",
+      "startFrame": 71
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v03.mp3",
+      "start": 6.166666666666667,
+      "trim": 0.065794,
+      "duration": 1.3171080000000002,
+      "gainDB": 0,
+      "text": "Could you help me too?",
+      "speaker": "human",
+      "file": "ep001-v03.mp3",
+      "startFrame": 148
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v04.mp3",
+      "start": 7.958333333333333,
+      "trim": 0.108923,
+      "duration": 0.560601,
+      "gainDB": 0,
+      "text": "Yeah.",
+      "speaker": "Almost-Human",
+      "file": "ep001-v04.mp3",
+      "startFrame": 191
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v05.mp3",
+      "start": 10.083333333333334,
+      "trim": 0.029353699999999996,
+      "duration": 1.5142063000000001,
+      "gainDB": 0,
+      "text": "Just one more thing\u2026",
+      "speaker": "human",
+      "file": "ep001-v05.mp3",
+      "startFrame": 242
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v06.mp3",
+      "start": 11.958333333333334,
+      "trim": 0.08119,
+      "duration": 0.8291499999999999,
+      "gainDB": 0,
+      "text": "No problem.",
+      "speaker": "Almost-Human",
+      "file": "ep001-v06.mp3",
+      "startFrame": 287
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v07.mp3",
+      "start": 19.25,
+      "trim": 0.070782,
+      "duration": 0.755567,
+      "gainDB": 0,
+      "text": "Hey, are you free?",
+      "speaker": "human",
+      "file": "ep001-v07.mp3",
+      "startFrame": 462
+    },
+    {
+      "kind": "dialogue",
+      "path": "public/audio/source/ep001-dialogues/ep001-v08.mp3",
+      "start": 25.0,
+      "trim": 0.065385,
+      "duration": 0.8669509999999999,
+      "gainDB": 0,
+      "text": "Of course.",
+      "speaker": "Almost-Human",
+      "file": "ep001-v08.mp3",
+      "startFrame": 600
+    }
+  ]
+}

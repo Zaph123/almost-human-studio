@@ -1,0 +1,24 @@
+node_modules/
+out/
+dist/
+build/
+.cache/
+graft/.cache/
+.remotion/
+.pnpm-store/
+coverage/
+tmp/
+temp/
+*.log
+*.tmp
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

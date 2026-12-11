@@ -1,0 +1,35 @@
+{
+  "name": "almost-human-studio",
+  "version": "1.0.0",
+  "description": "Almost-Human minimalist animation production workspace",
+  "packageManager": "pnpm@11.24.0",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "compositions": "remotion compositions src/index.ts",
+    "render:smoke": "remotion render src/index.ts StudioSmokeTest out/studio-smoke-test.mp4 --concurrency=1",
+    "character:export": "node scripts/export-character.cjs",
+    "review:neutral": "remotion still src/index.ts CharacterNeutralReview out/review/almost-human-neutral.png --image-format=png",
+    "review:comparison": "remotion still src/index.ts CharacterFidelityReview out/review/character-fidelity-comparison.png --image-format=png",
+    "review:svg": "remotion still src/index.ts CharacterSvgReview out/review/almost-human-svg.png --image-format=png",
+    "review:motion": "remotion render src/index.ts CharacterMotionReview out/review/character-motion-review.mp4 --concurrency=1",
+    "review:favor": "remotion render src/index.ts FavorInteractionTest out/review/favor-interaction-test.mp4 --concurrency=1",
+    "review:episode": "remotion render src/index.ts Episode001ASmallFavor out/review/ep001-rough-cut.mp4 --concurrency=1 --codec=h264 --audio-codec=aac"
+  }
+}

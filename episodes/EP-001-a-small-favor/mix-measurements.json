@@ -1,0 +1,15 @@
+{
+  "constantMasterGainDB": 0.8199999999999998,
+  "measured": {
+    "input_i": "-20.55",
+    "input_tp": "-1.50",
+    "input_lra": "14.60",
+    "input_thresh": "-33.06",
+    "output_i": "-16.73",
+    "output_tp": "-1.00",
+    "output_lra": "13.10",
+    "output_thresh": "-29.12",
+    "normalization_type": "dynamic",
+    "target_offset": "0.73"
+  }
+}

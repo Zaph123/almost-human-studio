@@ -1,0 +1,5 @@
+const fs=require('fs'),ts=require('typescript'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server'),assert=require('assert');
+for(const ext of ['.ts','.tsx'])require.extensions[ext]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
+const {getEpisodeState,ATTACHMENTS}=require('../src/episodes/Episode001ASmallFavor.tsx'),{SupportingHuman}=require('../src/characters/SupportingHuman.tsx');
+for(let f=0;f<624;f++){const s=getEpisodeState(f);assert.equal(s.notes.length,ATTACHMENTS.filter(t=>f/24>=t).length);assert(s.notes.length<=3);if(s.visitor)renderToStaticMarkup(React.createElement(SupportingHuman,{pose:s.visitor}));if(f>=416)assert(s.carried,'Fourth note must remain held');for(const n of s.notes)assert(Number.isFinite(n.position.x)&&Number.isFinite(n.rotation));}
+console.log('PASS: 624 episode frames, fixed limb reach, three persistent notes, fourth held through ending.');

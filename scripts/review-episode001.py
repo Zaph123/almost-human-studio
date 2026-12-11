@@ -1,0 +1,7 @@
+import subprocess,json,pathlib
+p=pathlib.Path('out/review/ep001-rough-cut.mp4');m=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]));assert len(m['streams'])==2;v=next(s for s in m['streams'] if s['codec_type']=='video');a=next(s for s in m['streams'] if s['codec_type']=='audio');assert v['width']==720 and v['height']==1280 and v['r_frame_rate']=='24/1' and v['nb_frames']=='624';assert a['codec_name']=='aac'
+subprocess.run(['ffmpeg','-v','error','-i',str(p),'-map','0:v','-map','0:a','-f','null','-'],check=True)
+frames=[6,75,110,195,230,290,318,360,400,470,550,610];sel='+'.join(f'eq(n,{f})' for f in frames)
+subprocess.run(['ffmpeg','-v','error','-y','-i',str(p),'-vf',f"select='{sel}',scale=240:426,tile=4x3",'-frames:v','1','out/review/ep001-contact-sheet.png'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',str(p),'-vf',"select='eq(n,370)+eq(n,550)+eq(n,610)',scale=360:640,tile=3x1",'-frames:v','1','out/review/ep001-ending-detail.png'],check=True)
+r=subprocess.run(['ffmpeg','-hide_banner','-i',str(p),'-af','loudnorm=I=-16:TP=-1:LRA=14:print_format=json','-vn','-f','null','-'],capture_output=True,text=True);l=json.JSONDecoder().raw_decode(r.stderr[r.stderr.rfind('{'):])[0];json.dump({'metadata':m,'loudness':l,'fullDecodePassed':True,'framesInspected':frames},open('out/review/ep001-verification.json','w'),indent=2);print(json.dumps({'duration':m['format']['duration'],'bytes':p.stat().st_size,'audioCodec':a['codec_name'],'loudness':l},indent=2))
